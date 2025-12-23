@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Font Awesome (make sure it's in base.html head too) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Header -->
+<header class="bg-warning py-5">
+    <div class="container px-4 px-lg-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Categories</h1>
+            <p class="lead fw-normal text-white-100 mb-0">Choose your categories below...</p>
+        </div>
+    </div>
+</header>
+
+<!-- Category Grid -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        {% for category in categories %}
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card shadow-sm border-0 h-100 text-center category-card py-4">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    {% if category == "cellphone" %}
+                        <i class="fa-solid fa-mobile-screen fa-2x mb-2 text-primary"></i>
+                    {% elif category == "Programming Books" %}
+                        <i class="fa-solid fa-book fa-2x mb-2 text-success"></i>
+                    {% elif category == "Electronic Item" %}
+                        <i class="fa-solid fa-tv fa-2x mb-2 text-danger"></i>
+                    {% elif category == "clothes" %}
+                        <i class="fa-solid fa-shirt fa-2x mb-2 text-info"></i>
+                    {% elif category == "Shoes" %}
+                        <i class="fa-solid fa-shoe-prints fa-2x mb-2 text-warning"></i>
+                    {% elif category == "Watch" %}
+                        <i class="fa-solid fa-clock fa-2x mb-2 text-secondary"></i>
+                    {% else %}
+                        <i class="fa-solid fa-tag fa-2x mb-2 text-muted"></i>
+                    {% endif %}
+                    <h5 class="card-title mt-2">
+                        <a href="{% url 'category' category %}" class="text-decoration-none text-dark">
+                            {{ category }}
+                        </a>
+                    </h5>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+    .category-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: fadeIn 0.5s ease forwards;
+        opacity: 0;
+    }
+
+    .category-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes fadeIn {
+        to {
+            opacity: 1;
+        }
+    }
+</style>
+{% endblock %}

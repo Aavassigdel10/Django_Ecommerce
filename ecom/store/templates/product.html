@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <br />
+    <div class="card mb-3">
+        <div class="row g-0">
+            <!-- Product Image -->
+            <div class="col-md-4">
+                <img src="{{ product.image.url }}" class="img-fluid rounded-start" alt="{{ product.name }}">
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-md-8">
+                <div class="card-body">
+
+                    <!-- Title & Sale Badge -->
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        {% if product.is_sale %}
+                        <span class="badge bg-warning text-dark px-3 py-2 fs-6">
+                            ⭐ sale!
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <br />
+                    <p class="card-text">{{ product.description }}</p>
+
+                    <!-- Price -->
+                    {% if product.is_sale %}
+                        <p>
+                            <strike class="text-muted">Rs {{ product.price }}</strike>
+                            <span class="fw-bold ms-2 text-success">Rs {{ product.sale_price }}</span>
+                        </p>
+                    {% else %}
+                        <p class="fw-bold">Rs {{ product.price }}</p>
+                    {% endif %}
+
+                    <br />
+
+                    <!-- Quantity Selector -->
+                    <div class="row mb-3">
+                        <div class="col-md-2">Quantity</div>
+                        <div class="col-md-2">
+                            <select class="form-select form-select-sm" id="qty">
+                                {% for i in "12345" %}
+                                    <option value="{{ i }}">{{ i }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <a href="{% url 'home' %}" class="btn btn-secondary me-2">Home</a>
+                    <button type="button" value="{{ product.id }}" class="btn btn-secondary" id="add-cart">Add to Cart</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add to Cart Script -->
+<script>
+    $(document).on('click', '#add-cart', function(e) {
+        e.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url: '{% url "cart_add" %}', // Added missing comma
+            data: {
+                product_id: $('#add-cart').val(),
+                product_qty: $('#qty option:selected').text(),
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+            },
+            success: function(json) {
+                document.getElementById("cart_quantity").textContent = json.qty;
+                location.reload();
+            },
+            error: function(xhr, errmsg, err) {
+                console.error(errmsg);
+            }
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+ {% extends "base.html" %}
+
+ {% block content %}
+
+        <header class="bg-warning py-2">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white ">
+                    <h1 class="display-4 fw-bolder">Check out</h1>
+                    <p class="lead fw-normal text-white-100 mb-0">Review your order</p>
+                </div>
+            </div>
+        </header>
+        <br/>
+        <div class="container">
+            <div class="row">
+              
+                    <div class="col-md-6 offset-md-3">
+                       <div class="card">
+  <h5 class="card-header">Order Summary</h5>
+  <div class="card-body">
+    {% for product in cart_products %}
+    {{ product.name }}:
+    {% if  product.is_sale %}
+{% else %}
+   RS {{ product.price}}
+
+
+ 
+    {% endif %}
+    <br/>
+    <br/>
+        <small>Quantity 
+      {% for key, value in quantities.items %}
+        {% if key == product.id|slugify %}
+        {{ value }}
+        {% endif %}
+        {% endfor %}</small>
+        <br/><br/>
+       
+
+    {% endfor %}
+     Total: RS {{ totals }}
+     <br/><br/>
+     <a href="{% url 'cart_summary' %}"class="btn btn-outline-secondary">
+      Update Item </a>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    Shipping Info
+  </div>
+  <div class="card-body">
+    <form method="POST" action="{% url 'billing_info' %}">
+        {% csrf_token %}
+    {{ shipping_form.as_p }}
+
+  </div>
+</div>
+<br/><br/>
+<button type="submit" class="btn btn-secondary">
+    Continue to billing
+</button>
+                    </div>
+                  </div>
+                </div>
+                       
+          
+        </div>
+        <br/><br/><br/>
+         <br/><br/><br/>
+            
+ 
+
+
+
+               
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+                  
+        
+        
